@@ -1,0 +1,87 @@
+type Query {
+  me: User!
+  transactions(
+    limit: Int
+    offset: Int
+    search: String
+    type: String
+    categoryId: String
+    date: String
+  ): [Transaction!]!
+  transaction(id: String!): Transaction
+  categories: [Category!]!
+  category(id: String!): Category
+}
+
+type Mutation {
+  register(email: String!, password: String!, name: String!): AuthPayload!
+  login(email: String!, password: String!): AuthPayload!
+
+  createTransaction(
+    description: String!
+    amount: Float!
+    type: String!
+    categoryId: String!
+    date: String!
+  ): Transaction!
+
+  updateTransaction(
+    id: String!
+    description: String
+    amount: Float
+    type: String
+    categoryId: String
+    date: String
+  ): Transaction!
+
+  deleteTransaction(id: String!): Boolean!
+
+  createCategory(
+    name: String!
+    color: String
+    icon: String
+    description: String
+  ): Category!
+  updateCategory(
+    id: String!
+    name: String
+    color: String
+    icon: String
+    description: String
+  ): Category!
+  deleteCategory(id: String!): Boolean!
+}
+
+type User {
+  id: String!
+  email: String!
+  name: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type AuthPayload {
+  token: String!
+  user: User!
+}
+
+type Category {
+  id: String!
+  name: String!
+  color: String!
+  icon: String!
+  description: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Transaction {
+  id: String!
+  description: String!
+  amount: Float!
+  type: String!
+  category: Category!
+  date: String!
+  createdAt: String!
+  updatedAt: String!
+}
